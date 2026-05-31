@@ -1,26 +1,181 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-background: #0d0a08;
+  --color-background-secondary: #16100e;
+  --color-background-tertiary: #221815;
+  --color-foreground: #faf5f0;
+  --color-foreground-muted: #c4b5a8;
+  --color-foreground-subtle: #8a7a6d;
+  --color-accent-primary: #f4a574;
+  --color-accent-secondary: #e87461;
+  --color-accent-tertiary: #c8956c;
+  --color-border: rgba(244, 165, 116, 0.08);
+  --color-border-hover: rgba(244, 165, 116, 0.18);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --shadow-glow: 0 0 20px rgba(244, 165, 116, 0.12), 0 0 40px rgba(232, 116, 97, 0.06);
+  --shadow-glow-sm: 0 0 10px rgba(244, 165, 116, 0.08);
+  --shadow-glow-lg: 0 0 30px rgba(244, 165, 116, 0.2), 0 0 60px rgba(232, 116, 97, 0.1);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-card-hover: 0 10px 30px rgba(0, 0, 0, 0.45), 0 2px 4px rgba(0, 0, 0, 0.35);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --font-family-sans: Inter, system-ui, sans-serif;
+  --font-family-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  --animate-shimmer: shimmer 2.5s linear infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-glow: glow-pulse 3s ease-in-out infinite alternate;
+  --animate-float: float-slow 8s ease-in-out infinite;
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  @keyframes glow-pulse {
+    0% { opacity: 0.4; }
+    100% { opacity: 0.8; }
+  }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(1deg); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-family-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(244, 165, 116, 0.25);
+    color: var(--color-foreground);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-background-tertiary);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-accent-primary);
+  }
+
+  /* ── Focus-visible ring — keyboard navigation ─────────────── */
+  :focus-visible {
+    outline: 2px solid rgba(244, 165, 116, 0.6);
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+
+  /* Remove default focus ring for mouse users */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+@layer utilities {
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2.5s linear infinite;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #f4a574, #e87461, #c8956c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-warm {
+    background: linear-gradient(135deg, #faf5f0 0%, #f4a574 50%, #e87461 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .glow {
+    box-shadow: 0 0 20px rgba(244, 165, 116, 0.15), 0 0 40px rgba(232, 116, 97, 0.08);
+  }
+
+  .glow-sm {
+    box-shadow: 0 0 10px rgba(244, 165, 116, 0.1);
+  }
+
+  .glow-lg {
+    box-shadow: 0 0 30px rgba(244, 165, 116, 0.25), 0 0 60px rgba(232, 116, 97, 0.15);
+  }
+
+  .gradient-mesh {
+    background-image:
+      radial-gradient(at 20% 20%, rgba(244, 165, 116, 0.08) 0px, transparent 40%),
+      radial-gradient(at 80% 10%, rgba(232, 116, 97, 0.06) 0px, transparent 40%),
+      radial-gradient(at 40% 70%, rgba(200, 149, 108, 0.05) 0px, transparent 40%),
+      radial-gradient(at 0% 100%, rgba(244, 165, 116, 0.06) 0px, transparent 50%);
+  }
+
+  .card-gradient {
+    background: linear-gradient(135deg, rgba(26, 18, 16, 0.4) 0%, rgba(13, 10, 8, 0.2) 100%);
+  }
+
+  .glass-card {
+    background: rgba(22, 16, 14, 0.55);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(244, 165, 116, 0.08);
+  }
+
+  .glass-card:hover {
+    border-color: rgba(244, 165, 116, 0.18);
+    box-shadow: 
+      0 8px 30px rgba(0, 0, 0, 0.4), 
+      0 0 30px rgba(244, 165, 116, 0.04);
+  }
+
+  .noise-overlay {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .noise-overlay::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 128px 128px;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0.35;
+    z-index: 0;
+  }
 }
